@@ -17,7 +17,7 @@ public class DeleteProjectCommandHandler : IRequestHandler<DeleteProjectCommand,
     {
         var project = await _projectRepository.GetByIdAsync(request.Id);
 
-        if (project == null)
+        if (project == null || project.UserId != request.UserId)
         {
             return false;
         }

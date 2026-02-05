@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 using Application.Projects.Commands;
 using Application.Projects.Queries;
 using Application.DTOs;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/projects")]
 public class ProjectsController : ControllerBase

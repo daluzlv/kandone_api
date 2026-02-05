@@ -6,10 +6,18 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddApiConfiguration();
 builder.Services.AddDependencyInjectionConfiguration();
 builder.Services.AddDatabaseConfiguration(builder.Configuration);
+builder.Services.AddIdentityConfiguration(builder.Configuration);
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseIdentityConfiguration();
 app.UseApiConfiguration();
 
 app.Run();

@@ -1,4 +1,5 @@
 using Domain.Common;
+using Domain.Entities.Identity;
 
 namespace Domain.Entities;
 
@@ -6,13 +7,14 @@ public class Project : Entity
 {
     public string Name { get; private set; } = string.Empty;
     public string? Description { get; private set; }
-    public Guid UserId { get; private set; }
+    public Guid UserId { get; set; }
+    public ApplicationUser User { get; set; } = null!;
     private readonly List<Column> _columns = [];
     public IReadOnlyCollection<Column> Columns => _columns.AsReadOnly();
 
     private Project() { }
 
-    public Project(string name, string? description = null)
+    public Project(string name, Guid userId, string? description = null)
     {
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -20,6 +22,7 @@ public class Project : Entity
         }
 
         Name = name;
+        UserId = userId;
         Description = description;
     }
 

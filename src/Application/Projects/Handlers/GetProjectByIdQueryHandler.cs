@@ -6,11 +6,11 @@ using MediatR;
 
 namespace Application.Projects.Handlers;
 
-public class GetProjectByIdCommandHandler : IRequestHandler<GetProjectByIdQuery, ProjectDto?>
+public class GetProjectByIdQueryHandler : IRequestHandler<GetProjectByIdQuery, ProjectDto?>
 {
     private readonly IProjectRepository _projectRepository;
 
-    public GetProjectByIdCommandHandler(IProjectRepository projectRepository)
+    public GetProjectByIdQueryHandler(IProjectRepository projectRepository)
     {
         _projectRepository = projectRepository;
     }
@@ -18,7 +18,7 @@ public class GetProjectByIdCommandHandler : IRequestHandler<GetProjectByIdQuery,
     public async Task<ProjectDto?> Handle(GetProjectByIdQuery request, CancellationToken cancellationToken)
     {
         var project = await _projectRepository.GetByIdAsync(request.Id);
-        if (project == null)
+        if (project == null || project.UserId != request.UserId)
         {
             return null;
         }

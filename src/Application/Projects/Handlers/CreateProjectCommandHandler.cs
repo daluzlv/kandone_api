@@ -17,7 +17,7 @@ public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand,
 
     public async Task<ProjectDto> Handle(CreateProjectCommand request, CancellationToken cancellationToken)
     {
-        var project = new Project(request.Name, request.Description);
+        var project = new Project(request.Name, request.UserId, request.Description);
         await _projectRepository.AddAsync(project);
         await _projectRepository.UnitOfWork();
 

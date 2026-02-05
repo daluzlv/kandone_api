@@ -20,5 +20,9 @@ public class ProjectConfiguration : IEntityTypeConfiguration<Project>
         builder.HasMany(p => p.Columns)
             .WithOne()
             .HasForeignKey(p => p.ProjectId);
+
+        builder.HasOne(p => p.User)
+            .WithMany(u => u.Projects)
+            .HasForeignKey(p => p.UserId);
     }
 }
